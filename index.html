@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<!-- 외부 연결 차단: 이 줄 때문에 브라우저는 이 페이지의 서버 통신, 외부 스크립트·이미지·글꼴, 양식 전송을 모두 막습니다. 지우지 마세요. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>창체 특기사항 취합</title><style>:root{color-scheme:light;--ink:#1d2925;--sub:#5b6a64;--line:#cfd8d3;--soft:#eef3f0;--paper:#fff;--bg:#f5f8f6;--board:#1f4d3f;--board2:#2d6654;--pen:#2456a6;--penbg:#e8eff9;--red:#bf2f1d;--redbg:#fcebe8;--amber:#8a5a00;--amberbg:#fdf3dc;--ok:#1f6b4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+header{background:var(--board);color:#fff;padding:14px 24px 0;position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0;font-weight:700}
+.top .cls{color:#cfe3da}
+.top .sp{flex:1}
+.top .st{font-size:13px;color:#cfe3da}
+.top .st.dirty{color:#ffd98a}
+nav{display:flex;gap:2px;margin-top:12px;overflow-x:auto}
+nav button{border:0;background:transparent;color:#d6e6df;padding:9px 16px;border-radius:6px 6px 0 0;cursor:pointer;white-space:nowrap}
+nav button:hover:not(:disabled):not([aria-current=true]){background:var(--board2)}
+nav button[aria-current=true]{background:var(--bg);color:var(--ink);font-weight:700}
+nav button:disabled{opacity:.45;cursor:default}
+main{padding:24px;max-width:1500px;margin:0 auto}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.sub{color:var(--sub)}
+.small{font-size:13px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:var(--board)}
+.btn.pri{background:var(--board);border-color:var(--board);color:#fff}
+.btn.pri:hover:not(:disabled){background:var(--board2)}
+.btn.sm{padding:3px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+header .btn{background:transparent;color:#fff;border-color:#6f9787}
+:focus-visible{outline:3px solid #7fa8e8;outline-offset:1px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:0 0 16px}
+.drop{border:2px dashed #9db5ab;border-radius:8px;padding:30px 20px;text-align:center;background:var(--paper);margin:12px 0 16px}
+.drop.over{background:var(--soft);border-color:var(--board)}
+.note{border-radius:6px;padding:10px 14px;margin:0 0 14px;background:var(--soft)}
+.note.warn{background:var(--amberbg);color:#5c3d00}
+.note.bad{background:var(--redbg);color:#7d1c0f}
+.note ul{margin:4px 0;padding-left:20px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input[type=text],input[type=number],input[type=password],select,textarea{border:1px solid #aebbb5;border-radius:5px;padding:6px 9px;background:#fff}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--pen);margin:0;flex:none;cursor:pointer}
+label.f{display:flex;gap:8px;align-items:center}
+table{border-collapse:collapse;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;max-height:calc(100vh - 300px);min-height:300px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.att{border-collapse:separate;border-spacing:0}
+.att th,.att td{border-width:0 1px 1px 0}
+.att thead th{position:sticky;top:0;z-index:2;width:172px;min-width:172px;font-weight:400;font-size:13px;line-height:1.45}
+.att th:first-child{position:sticky;left:0;z-index:1;min-width:130px;width:130px;font-size:14px}
+.att thead th:first-child{z-index:3}
+.att td{text-align:center;padding:0}
+.att td label{display:flex;justify-content:center;padding:8px;cursor:pointer}
+.att td.abs{background:var(--redbg)}
+.att .ti{font-weight:700;display:block}
+.att .un{opacity:.45}
+.tag{display:inline-block;font-size:12px;border-radius:4px;padding:0 7px;background:var(--soft);color:var(--sub);white-space:nowrap}
+.tag.j{background:#e2efe9;color:var(--ok)}.tag.c{background:var(--penbg);color:var(--pen)}
+.tag.red{background:var(--redbg);color:var(--red)}.tag.amb{background:var(--amberbg);color:var(--amber)}
+.rev{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(320px,440px);gap:16px;align-items:start}
+.list{position:sticky;top:112px;max-height:calc(100vh - 130px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:7px 12px;cursor:pointer}
+.list button:hover{background:var(--soft)}
+.list button[aria-current=true]{background:var(--penbg)}
+.list .b{font-size:12px;color:var(--sub);display:flex;gap:10px;font-variant-numeric:tabular-nums}
+.over{color:var(--red)!important;font-weight:700}
+.fin{position:sticky;top:112px}
+.atabs{display:flex;gap:6px;margin:10px 0 12px}
+.atabs .btn[aria-pressed=true]{background:var(--pen);border-color:var(--pen);color:#fff}
+.atabs .btn[aria-pressed=true] .over{color:#fff!important}
+.item{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:10px 14px}
+.item.off{background:transparent}
+.item .hd{display:flex;gap:10px;align-items:flex-start}
+.item .hd input[type=checkbox]{margin-top:5px}
+.item .hd .t{flex:1;font-weight:700;cursor:pointer}
+.item .hd .r{width:62px;text-align:center;padding:2px 4px}
+.item.off .t,.item.off .s{color:var(--sub)}
+.s{display:flex;gap:9px;padding:4px 0 4px 2px;align-items:flex-start;cursor:pointer}
+.s input{margin-top:4px;width:16px;height:16px}
+.s span:nth-child(2){flex:1}
+.s.no span:nth-child(2){color:#7b8984;text-decoration:line-through}
+.s .n{font-size:12px;color:var(--sub);min-width:34px;text-align:right}
+.meter{position:relative;height:16px;background:var(--soft);border-radius:4px;overflow:hidden;display:flex;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--pen);border-right:1px solid #fff}
+.meter i:nth-child(even){background:#5d86c6}
+.meter .lim{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(45deg,var(--red) 0 4px,#e88a7d 4px 8px)}
+.big{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.fin textarea{width:100%;height:300px;resize:vertical;line-height:1.7}
+.memo{border-left:3px solid var(--pen);padding:2px 0 2px 12px;margin:10px 0}
+dialog{border:0;border-radius:10px;padding:22px 24px;max-width:460px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 12px 40px #0004}
+dialog::backdrop{background:#10221b88}
+dialog input[type=password]{width:100%;margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;z-index:50;max-width:90vw}
+.opt{display:flex;gap:12px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;background:#fff}
+.opt:has(input:checked){border-color:var(--pen);background:var(--penbg)}
+.opt input{margin-top:4px}
+#print{display:none}
+@media(max-width:1150px){.rev{grid-template-columns:200px minmax(0,1fr)}.fin{position:static;grid-column:2;grid-row:1}.rev>.mid{grid-column:2}.list{grid-row:1/3}}
+@media(max-width:760px){main{padding:16px 12px}.cols,.rev{display:block}.list{position:static;max-height:220px;margin-bottom:14px}header{position:static}}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;font-size:10.5pt;line-height:1.45}header,main,#toast,dialog{display:none!important}#print{display:block}
+.pg{break-after:page}.pg:last-child{break-after:auto}.pg h1{font-size:15pt;margin:0 0 4pt}.pg h2{font-size:12pt;margin:10pt 0 4pt}.pg table{width:calc(100% - 2px)}.pg th,.pg td{border:1px solid #555;padding:3pt 5pt}.pg tr{break-inside:avoid}.pg .ln{height:26mm}.pg p{max-width:none;margin:0 0 5pt}}
+</style></head><body>
+<header><div class="top"><h1>창체 특기사항 취합</h1><span class="cls" id="cls"></span><span class="sp"></span><span class="st" id="st"></span><button class="btn" id="save" data-act="save">작업 저장</button></div><nav aria-label="단계"></nav></header>
+<main></main><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div><div id="print"></div>
+<script>
+'use strict';
+/* ---------- 엑셀(zip) 읽기·쓰기: 외부 라이브러리 없이 브라우저 기능만 사용 ---------- */
+const enc=new TextEncoder(),dec=new TextDecoder();
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return~c>>>0};
+const pipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+async function zipWrite(files){
+  const parts=[],cd=[];let off=0;
+  for(const[name,data]of files){
+    const nm=enc.encode(name),raw=typeof data==='string'?enc.encode(data):data;
+    let body=raw,m=0;
+    try{const d=await pipe(raw,new CompressionStream('deflate-raw'));if(d.length<raw.length){body=d;m=8}}catch(e){}
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(8,m,true);h.setUint16(12,0x5C21,true);
+    h.setUint32(14,crc32(raw),true);h.setUint32(18,body.length,true);h.setUint32(22,raw.length,true);h.setUint16(26,nm.length,true);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);
+    new Uint8Array(c.buffer).set(new Uint8Array(h.buffer).subarray(4,30),6);
+    c.setUint32(42,off,true);
+    cd.push(new Uint8Array(c.buffer),nm);parts.push(new Uint8Array(h.buffer),nm,body);off+=30+nm.length+body.length;
+  }
+  const n=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,n,true);e.setUint32(16,off,true);
+  return new Uint8Array(await new Blob([...parts,...cd,new Uint8Array(e.buffer)]).arrayBuffer());
+}
+function zipOpen(buf){
+  const u=new Uint8Array(buf),v=new DataView(u.buffer,u.byteOffset,u.length);
+  if(u[0]===0xD0&&u[1]===0xCF)throw Error('암호가 걸렸거나 옛 형식(.xls)인 파일입니다. 엑셀에서 열어 암호를 풀고 .xlsx로 다시 저장해 주세요.');
+  let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw Error('엑셀(.xlsx) 파일이 아니거나 손상된 파일입니다.');
+  const m=new Map();let p=v.getUint32(e+16,true);
+  for(let i=v.getUint16(e+10,true);i--;){
+    const meth=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+    m.set(dec.decode(u.subarray(p+46,p+46+nl)).replace(/\\/g,'/'),async()=>{
+      const s=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true),b=u.subarray(s,s+cs);
+      return meth===8?pipe(b,new DecompressionStream('deflate-raw')):b});
+    p+=46+nl+xl+cl;
+  }
+  return m;
+}
+const T=(n,t)=>[...n.getElementsByTagNameNS('*',t)];
+const colNo=r=>{let n=0;for(const c of r){const k=c.charCodeAt(0);if(k<65)break;n=n*26+k-64}return n-1};
+const colNm=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};
+const siText=n=>T(n,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('').replace(/_x000D_/g,'');
+async function readXlsx(z,fillMerged){
+  const xml=async p=>{const f=z.get(p);return f?new DOMParser().parseFromString(dec.decode(await f()),'text/xml'):null};
+  const wb=await xml('xl/workbook.xml'),rel=await xml('xl/_rels/workbook.xml.rels');
+  if(!wb||!rel)throw Error('엑셀 통합문서 형식이 아닙니다.');
+  const rm={};let ssp='xl/sharedStrings.xml';
+  for(const r of T(rel,'Relationship')){const t=r.getAttribute('Target');const p=t[0]==='/'?t.slice(1):'xl/'+t;rm[r.getAttribute('Id')]=p;if(/sharedStrings$/.test(r.getAttribute('Type')))ssp=p}
+  const sx=await xml(ssp),ss=sx?T(sx,'si').map(siText):[];
+  const out=[];
+  for(const s of T(wb,'sheet')){
+    const id=[...s.attributes].find(a=>a.localName==='id'&&a.name!=='sheetId').value,d=await xml(rm[id]);if(!d)continue;
+    const rows=[];let rn=-1;
+    for(const r of T(d,'row')){
+      rn=r.getAttribute('r')?+r.getAttribute('r')-1:rn+1;const a=rows[rn]=[];let cn=-1;
+      for(const c of T(r,'c')){
+        cn=c.getAttribute('r')?colNo(c.getAttribute('r')):cn+1;
+        const t=c.getAttribute('t'),v=T(c,'v')[0];
+        const x=t==='inlineStr'?siText(c):!v?'':t==='s'?ss[+v.textContent]??'':v.textContent;
+        if(x!=='')a[cn]=x;
+      }
+    }
+    if(fillMerged)for(const m of T(d,'mergeCell')){
+      const[a,b]=m.getAttribute('ref').split(':');if(!b)continue;
+      const r0=+a.replace(/\D/g,'')-1,r1=Math.min(+b.replace(/\D/g,'')-1,rows.length-1),c0=colNo(a),c1=Math.min(colNo(b),c0+30),x=rows[r0]?.[c0];
+      if(x===undefined)continue;
+      for(let i=r0;i<=r1;i++)for(let j=c0;j<=c1;j++)(rows[i]||=[])[j]??=x;
+    }
+    out.push({name:s.getAttribute('name'),rows});
+  }
+  return out;
+}
+const xe=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* sheets:[{name,cols,hidden,rows:[{h,c:[{v,f,s}]}],merges,dv,cf,protect,freeze,landscape}] */
+async function writeXlsx(sheets){
+  const reg=new Map([['{}',0]]),fonts=['<font><sz val="10"/><name val="맑은 고딕"/><family val="3"/></font>'],
+    fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],xfs=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'],nf=[];
+  const sid=s=>{
+    const k=JSON.stringify(s||{});if(reg.has(k))return reg.get(k);
+    fonts.push(`<font>${s.b?'<b/>':''}<sz val="${s.sz||10}"/><color rgb="FF${s.color||'1D2925'}"/><name val="맑은 고딕"/><family val="3"/></font>`);
+    let fi=0;if(s.bg){fills.push(`<fill><patternFill patternType="solid"><fgColor rgb="FF${s.bg}"/><bgColor indexed="64"/></patternFill></fill>`);fi=fills.length-1}
+    let ni=0;if(s.nf){nf.push(`<numFmt numFmtId="${170+nf.length}" formatCode="${xe(s.nf)}"/>`);ni=169+nf.length}
+    xfs.push(`<xf numFmtId="${ni}" fontId="${fonts.length-1}" fillId="${fi}" borderId="${s.bd?1:0}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyProtection="1"><alignment horizontal="${s.al||'left'}" vertical="center"${s.bd&&s.al!=='center'?' indent="1"':''}${s.wrap?' wrapText="1"':''}/><protection locked="${s.open?0:1}"/></xf>`);
+    reg.set(k,xfs.length-1);return xfs.length-1};
+  const ws=sheets.map(sh=>{
+    const rows=sh.rows.map((r,i)=>`<row r="${i+1}"${r.h?` ht="${r.h}" customHeight="1"`:''}>`+(r.c||[]).map((c,j)=>{
+      if(!c)return'';const a=`r="${colNm(j)}${i+1}" s="${sid(c.s)}"`;
+      if(c.f)return typeof c.v==='number'?`<c ${a}><f>${xe(c.f)}</f><v>${c.v}</v></c>`:`<c ${a} t="str"><f>${xe(c.f)}</f><v>${xe(c.v??'')}</v></c>`;
+      if(c.v===undefined||c.v==='')return`<c ${a}/>`;
+      return typeof c.v==='number'?`<c ${a}><v>${c.v}</v></c>`:`<c ${a} t="inlineStr"><is><t xml:space="preserve">${xe(c.v)}</t></is></c>`}).join('')+'</row>').join('');
+    return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0">${sh.freeze?`<pane ySplit="${sh.freeze}" topLeftCell="A${sh.freeze+1}" activePane="bottomLeft" state="frozen"/>`:''}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${sh.cols.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"${(sh.hidden||[]).includes(i)?' hidden="1"':''}/>`).join('')}</cols><sheetData>${rows}</sheetData>`+
+    (sh.protect?'<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0"/>':'')+
+    (sh.merges?.length?`<mergeCells count="${sh.merges.length}">${sh.merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:'')+
+    (sh.cf||[]).map((c,i)=>`<conditionalFormatting sqref="${c.ref}"><cfRule type="expression" dxfId="${c.d||0}" priority="${i+1}"><formula>${xe(c.f)}</formula></cfRule></conditionalFormatting>`).join('')+
+    (sh.dv?.length?`<dataValidations count="${sh.dv.length}">${sh.dv.map(d=>`<dataValidation type="${d.list?'list':'whole'}" allowBlank="1" showInputMessage="1" showErrorMessage="1" errorTitle="다시 확인해 주세요" error="${xe(d.err)}" sqref="${d.ref}"><formula1>${d.list?`"${d.list}"`:1}</formula1>${d.list?'':`<formula2>${d.max}</formula2>`}</dataValidation>`).join('')}</dataValidations>`:'')+
+    `<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="${sh.landscape?'landscape':'portrait'}" fitToWidth="1" fitToHeight="0"/></worksheet>`});
+  const N='http://schemas.openxmlformats.org/',X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  return zipWrite([
+   ['[Content_Types].xml',`${X}<Types xmlns="${N}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${M}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${M}styles+xml"/>${ws.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="${M}worksheet+xml"/>`).join('')}</Types>`],
+   ['_rels/.rels',`${X}<Relationships xmlns="${N}package/2006/relationships"><Relationship Id="rId1" Type="${N}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+   ['xl/workbook.xml',`${X}<workbook xmlns="${N}spreadsheetml/2006/main" xmlns:r="${N}officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xe(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+   ['xl/_rels/workbook.xml.rels',`${X}<Relationships xmlns="${N}package/2006/relationships">${ws.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${N}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${ws.length+1}" Type="${N}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+   ['xl/styles.xml',`${X}<styleSheet xmlns="${N}spreadsheetml/2006/main">${nf.length?`<numFmts count="${nf.length}">${nf.join('')}</numFmts>`:''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${['left','right','top','bottom'].map(s=>`<${s} style="thin"><color rgb="FFB9C5BF"/></${s}>`).join('')}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="2"><dxf><font><b/><color rgb="FFBF2F1D"/></font><fill><patternFill><bgColor rgb="FFFCEBE8"/></patternFill></fill></dxf><dxf><font><color rgb="FF9AA5A0"/></font></dxf></dxfs></styleSheet>`],
+   ...ws.map((w,i)=>[`xl/worksheets/sheet${i+1}.xml`,w])]);
+}
+
+/* ---------- 공통 ---------- */
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AREAS=['자율','진로'],FULL={자율:'자율활동',진로:'진로활동'};
+/* 엑셀 수식 2*LENB(셀)-LEN(셀)과 같은 계산: 한글·전각 3, 영문·숫자·공백·줄바꿈 1 */
+const bytes=s=>{let n=0;for(let i=0;i<s.length;i++)n+=s.charCodeAt(i)<128?1:3;return n};
+const nfmt=n=>n.toLocaleString('ko-KR');
+const clean=s=>String(s??'').replace(/[\s\u00a0]+/g,' ').trim();
+const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+/* '…함.' '…음.'처럼 ㅁ받침+마침표, 또는 한글+마침표+공백에서만 자름(날짜의 점은 건드리지 않음) */
+function sentences(t){
+  const out=[];let st=0;
+  for(let i=0;i<t.length;i++)if(t[i]==='.'){
+    let p=i-1;while(p>st&&/['"’”)\]]/.test(t[p]))p--;
+    const c=t.charCodeAt(p);if(c<0xAC00||c>0xD7A3)continue;
+    if((c-0xAC00)%28===16||t[i+1]===' '||i===t.length-1){const s=t.slice(st,i+1).trim();if(s)out.push(s);st=i+1}
+  }
+  const r=t.slice(st).trim();if(r)out.push(r);return out;
+}
+function titleOf(t){
+  const m=[...t.matchAll(/([^.,()]{2,40}?)\s*\((20\d\d\s*\.[^)]{3,30})\)/g)].map(x=>{
+    const d=x[2].match(/20\d\d\s*\.\s*0?(\d+)\s*\.\s*0?(\d+)/);return x[1].trim()+(d?`(${d[1]}.${d[2]}.)`:'')});
+  return m.length?m.join(', '):t.slice(0,22).trim()+(t.length>22?'…':'');
+}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3800)}
+function download(data,name,type){const u=URL.createObjectURL(new Blob([data],{type:type||'application/octet-stream'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+const XT='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const fname=s=>s.replace(/[^\p{L}\p{N} ._-]/gu,'').trim();
+function ask({title,body,ok='확인',cancel='취소'}){return new Promise(r=>{
+  const d=$('#dlg');d.innerHTML=`<form method="dialog"><h3>${esc(title)}</h3>${body||''}<div class="row" style="justify-content:flex-end;margin-top:14px">${cancel?`<button class="btn" value="">${esc(cancel)}</button>`:''}<button class="btn pri" value="1">${esc(ok)}</button></div></form>`;
+  const go=v=>{const o=v?Object.fromEntries($$('input,textarea',d).map(i=>[i.name,i.value])):null;d.onclose=null;d.close();r(o)};
+  d.onclose=()=>go(null);$$('button',d).forEach(b=>b.onclick=e=>{e.preventDefault();go(b.value)});
+  $('form',d).onsubmit=e=>{e.preventDefault();go('1')};
+  d.showModal();($('input,textarea',d)||$('.pri',d)).focus()})}
+
+/* ---------- 상태(메모리에만 있음) ---------- */
+let S=null,raw=null,view='load',cur=null,area='자율',dirty=false,pass=null,handle=null,report=[];
+const newState=()=>({v:1,key:'',label:'',limit:{자율:1500,진로:1500},order:'rank',files:[],commons:[],students:[],personal:{},titles:{},absent:{},checked:{},few:{},picks:{},finals:{},done:{},resp:{},mode:'',due:''});
+const title=i=>S.titles[i.id]||i.title;
+const items=(sid,a)=>[...S.commons.filter(c=>!S.absent[c.id]?.[sid]),...(S.personal[sid]||[])].filter(i=>!a||i.area===a);
+const pick=(sid,id)=>((S.picks[sid]||={})[id]||={on:true,rank:null,off:[],wish:[],cut:[]});
+const ranked=(sid,a)=>items(sid,a).map((it,i)=>({it,i,p:pick(sid,it.id)})).sort((x,y)=>(x.p.rank??999)-(y.p.rank??999)||x.i-y.i);
+const live=x=>x.p.on?x.it.sents.filter((_,k)=>!x.p.off.includes(k)):[];
+function segs(sid,a){let l=ranked(sid,a);if(S.order==='src')l=[...l].sort((x,y)=>x.i-y.i);return l.map(x=>({x,t:live(x).join(' ')})).filter(s=>s.t)}
+const autoText=(sid,a)=>segs(sid,a).map(s=>s.t).join(' ');
+const finalText=(sid,a)=>S.finals[sid]?.[a]??autoText(sid,a);
+/* 순위가 높은 활동부터 문장 단위로 제한까지 채움. 한 활동 안에서는 앞 문장부터 이어지는 만큼만 */
+function fit(sid,a){
+  let n=0;const lim=S.limit[a];
+  for(const x of ranked(sid,a)){
+    const p=x.p;p.off=[...p.wish];p.cut=[];if(!p.on)continue;let full=false;
+    x.it.sents.forEach((s,k)=>{if(p.off.includes(k))return;const b=bytes(s)+(n?1:0);if(full||n+b>lim){full=true;p.off.push(k);p.cut.push(k)}else n+=b});
+  }
+}
+/* 공통 활동 참여 인원과 전체 선택·해제. few: 전체 해제한 활동은 나중에 추가된 학생도 해제 상태로 시작 */
+const joined=id=>S.students.filter(s=>!S.absent[id]?.[s.id]).length;
+function setAll(id,on){
+  const a=S.commons.find(c=>c.id===id)?.area;
+  for(const s of S.students)if(!S.absent[id]?.[s.id]!==on&&S.done[s.id])S.done[s.id][a]=false;
+  S.absent[id]=on?{}:Object.fromEntries(S.students.map(s=>[s.id,true]));toggle(S.few,id,!on);delete S.checked[id];
+}
+const newcomers=ids=>{for(const id in S.few)for(const s of ids)(S.absent[id]||={})[s]=true};
+function allBox(id){const b=$(`[data-all="${id}"]`);if(!b)return;const n=joined(id),t=S.students.length;b.checked=n===t;b.indeterminate=n>0&&n<t;$('span',b.parentNode).textContent=`전체 선택 (${n}/${t}명)`}
+function touch(){dirty=true;head();if(handle)autoSave()}
+let asT;const autoSave=()=>{clearTimeout(asT);asT=setTimeout(()=>save().catch(()=>{}),1500)};
+
+/* ---------- 원본 엑셀 읽기 ---------- */
+function parseMaster(sheets,fn){
+  const R={name:fn,commons:[],students:new Map(),personal:{},log:[],seen:new Set()};
+  for(const sh of sheets){
+    let hi=-1,H=null;
+    for(let i=0;i<Math.min(sh.rows.length,20);i++){
+      const r=Array.from(sh.rows[i]||[],c=>clean(c).replace(/\s/g,''));
+      const id=r.indexOf('학번'),tx=r.findIndex(c=>/내용|특기사항/.test(c));
+      if(id>=0&&tx>=0){hi=i;H={id,tx,nm:r.indexOf('이름')>=0?r.indexOf('이름'):r.indexOf('성명'),ar:r.findIndex(c=>/^(활동)?영역/.test(c))};break}
+    }
+    if(!H){if(sh.rows.some(r=>r?.length))R.log.push(`‘${sh.name}’ 시트: ‘학번’과 ‘내용’ 머리글을 찾지 못해 건너뛰었습니다.`);continue}
+    let prev=null,cn=0,pn=0;const noArea=[],other=[],dup=[],sids=new Set(),scoped=[];
+    for(let i=hi+1;i<sh.rows.length;i++){
+      const r=sh.rows[i];if(!r)continue;
+      let id=clean(r[H.id]).replace(/\.0$/,''),nm=H.nm<0?'':clean(r[H.nm]);const tx=clean(r[H.tx]);
+      if(id==='학번')continue;
+      const stu=/^\d+$/.test(id);
+      if(stu){
+        const key=id.length>=4?id.slice(0,-2):sh.name,sid=id.length>=4?id:key+'|'+id;
+        if(!R.students.has(sid))R.students.set(sid,{id:sid,no:id,name:nm,key,label:id.length>=4?`${id[0]}학년 ${+id.slice(1,-2)||id.slice(1,-2)}반`:sh.name});
+        else if(nm&&!R.students.get(sid).name)R.students.get(sid).name=nm;
+        else if(nm&&R.students.get(sid).name!==nm)R.log.push(`‘${sh.name}’ ${i+1}행: 학번 ${id}의 이름이 다른 행과 다릅니다. 확인해 주세요.`);
+        prev=sid;sids.add(sid);
+      }else if(id)prev='*';
+      if(!tx)continue;
+      if(!prev){R.log.push(`‘${sh.name}’ ${i+1}행: 학번이 없어 제외했습니다.`);continue}
+      const at=H.ar<0?'':clean(r[H.ar]),a=/자율/.test(at)?'자율':/진로/.test(at)?'진로':'';
+      if(!a){(at?other:noArea).push(i+1);continue}
+      const com=prev==='*',iid=(com?'C':'P')+hash((com?sh.name+nm:prev)+'|'+a+'|'+tx);
+      if(R.seen.has(iid)){dup.push(i+1);continue}
+      R.seen.add(iid);
+      const it={id:iid,area:a,title:titleOf(tx),sents:sentences(tx)};
+      if(com){it.note=nm;R.commons.push(it);scoped.push(it);cn++}else{(R.personal[prev]||=[]).push(it);pn++}
+    }
+    if(sids.size)scoped.forEach(c=>c.keys=[...new Set([...sids].map(s=>R.students.get(s).key))]);
+    R.log.push(`‘${sh.name}’ 시트: 학생 ${sids.size}명, 개인 활동 ${pn}건, 공통 활동 ${cn}건을 읽었습니다.`);
+    if(noArea.length)R.log.push(`⚠ ‘${sh.name}’ ${noArea.join(', ')}행: 영역이 비어 있어 제외했습니다.`);
+    if(other.length)R.log.push(`‘${sh.name}’ ${other.join(', ')}행: 자율·진로가 아닌 영역이라 제외했습니다.`);
+    if(dup.length)R.log.push(`‘${sh.name}’ ${dup.join(', ')}행: 같은 내용이 두 번 있어 하나만 남겼습니다.`);
+  }
+  return R;
+}
+const classes=()=>{const m=new Map();for(const s of new Map((raw||[]).flatMap(p=>[...p.students])).values()){if(!m.has(s.key))m.set(s.key,{key:s.key,label:s.label,n:0});m.get(s.key).n++}return[...m.values()].sort((a,b)=>a.key.localeCompare(b.key,'ko',{numeric:true}))};
+/* 파일 하나에서 우리 반 것만 남김 */
+const forClass=(p,key)=>{const st=[...p.students.values()].filter(s=>s.key===key).map(({id,no,name})=>({id,no,name}));
+  return{name:p.name,students:st,commons:p.commons.filter(x=>!x.keys||x.keys.includes(key)).map(({keys,...x})=>x),personal:Object.fromEntries(st.filter(s=>p.personal[s.id]).map(s=>[s.id,p.personal[s.id]]))}};
+const fileIds=f=>JSON.stringify([...f.commons.map(c=>c.id),...Object.values(f.personal).flat().map(i=>i.id)].sort());
+/* 넣은 파일 전부를 합쳐 명단과 활동을 다시 만듦. 출결·순위·고친 글은 활동 번호로 이어지므로 그대로 남음 */
+function rebuild(){
+  const before=Object.fromEntries(S.students.map(s=>[s.id,Object.fromEntries(AREAS.map(a=>[a,items(s.id,a).map(i=>i.id).join()]))]));
+  const st=new Map(),com=new Map(),per={},log=[];let dup=0;
+  for(const f of S.files){
+    for(const s of f.students){const o=st.get(s.id);if(!o)st.set(s.id,{...s});else if(!o.name)o.name=s.name;else if(s.name&&s.name!==o.name)log.push(`⚠ 학번 ${s.no}의 이름이 파일마다 다릅니다(${o.name}, ${s.name}). ‘${f.name}’을 확인해 주세요.`)}
+    for(const c of f.commons){const k=c.area+'|'+c.sents.join(' ');if(com.has(k))dup++;else com.set(k,c)}
+  }
+  for(const s of S.students)if(s.added){if(st.has(s.id))st.get(s.id).added=true;else st.set(s.id,s)}
+  for(const id of st.keys()){const m=new Map();for(const f of S.files)for(const i of f.personal[id]||[])m.has(i.id)?dup++:m.set(i.id,i);per[id]=[...m.values()]}
+  newcomers([...st.keys()].filter(id=>!before[id]));
+  S.students=[...st.values()].sort((a,b)=>a.no-b.no);S.commons=[...com.values()];S.personal=per;
+  if(dup)log.push(`여러 파일에 똑같이 들어 있는 활동 ${dup}건은 하나만 남겼습니다.`);
+  let late=0,man=0;
+  for(const s of S.students){let ch=false;for(const a of AREAS)if(before[s.id]&&before[s.id][a]!==items(s.id,a).map(i=>i.id).join()){ch=true;if(S.done[s.id])S.done[s.id][a]=false;if(S.finals[s.id]?.[a]!=null)man++}
+    const w=S.resp[s.id]?.warn;if(ch&&w){late++;if(!w.includes('제출한 뒤 활동 목록이 바뀜'))w.push('제출한 뒤 활동 목록이 바뀜')}}
+  if(late)log.push(`⚠ 이미 선택지를 낸 학생 ${late}명의 활동 목록이 바뀌었습니다. 새 활동에는 순위가 없으니 ‘4 검토’에서 확인해 주세요.`);
+  if(man)log.push(`⚠ 선생님이 직접 고친 글 ${man}개에는 바뀐 활동이 반영되지 않았습니다.`);
+  if(!S.students.some(s=>s.id===cur))cur=S.students[0]?.id;
+  return log;
+}
+/* 같은 이름의 파일이 이미 있으면 바꿀지, 둘 다 쓸지 물음 */
+async function addFile(list,f,same){
+  const i=list.findIndex(x=>x.name===f.name);
+  if(i>=0){
+    if(same(list[i])===same(f))return'same';
+    if(await ask({title:'같은 이름의 파일이 이미 있습니다',body:`<p>‘${esc(f.name)}’의 내용이 먼저 넣은 파일과 다릅니다. 고친 파일이면 바꾸고, 다른 부서 파일이면 둘 다 쓰세요.</p>`,ok:'새 파일로 바꾸기',cancel:'둘 다 쓰기'})){list[i]=f;return'swap'}
+    let n=2;const m=f.name.match(/^(.*?)(\.\w+)?$/);while(list.some(x=>x.name===`${m[1]} (${n})${m[2]||''}`))n++;f.name=`${m[1]} (${n})${m[2]||''}`;
+  }
+  list.push(f);return'add';
+}
+async function mergeIn(ps){
+  const log=[];let n=0;
+  for(const p of ps){
+    const f=forClass(p,S.key);
+    if(!f.students.length&&!f.commons.length){log.push(`⚠ ‘${p.name}’: ${S.label} 학생이나 공통 활동이 없어 더하지 않았습니다.`,...p.log.filter(l=>l[0]==='⚠'));continue}
+    const k=await addFile(S.files,f,fileIds);
+    if(k==='same'){log.push(`‘${p.name}’: 이미 넣은 파일과 내용이 같아 그대로 두었습니다.`);continue}
+    n++;log.push(`‘${f.name}’ ${k==='swap'?'새 내용으로 바꿈':'더함'}: ${S.label} 학생 ${f.students.length}명, 개인 활동 ${Object.values(f.personal).flat().length}건, 공통 활동 ${f.commons.length}건`,...p.log.filter(l=>!/읽었습니다\.$/.test(l)).map(l=>l[0]==='⚠'?`⚠ ${f.name} ${l.slice(2)}`:`${f.name} ${l}`));
+  }
+  if(n){log.push(...rebuild());touch()}
+  return[n,log];
+}
+async function chooseClass(key){
+  const c=classes().find(x=>x.key===key),ps=raw,keep=report.filter(l=>l[0]==='⚠');
+  S=newState();S.key=key;S.label=c.label;pass=null;handle=null;raw=null;
+  const[,log]=await mergeIn(ps);report=[...new Set([...log,...keep])];cur=S.students[0]?.id;view='load';render();
+  toast(`${S.label} ${S.students.length}명을 불러왔습니다. 다른 반 학생 정보는 지웠습니다.`);
+}
+async function loadFiles(fs){
+  const ps=[],bad=[];
+  for(const f of[...fs].sort((a,b)=>/\.json$/i.test(b.name)-/\.json$/i.test(a.name)))try{
+    if(/\.json$/i.test(f.name))await openWork(f);
+    else ps.push(parseMaster(await readXlsx(zipOpen(await f.arrayBuffer()),true),f.name));
+  }catch(e){bad.push(`⚠ ${f.name}: ${e.message}`)}
+  if(S){if(ps.length||bad.length){const[n,log]=await mergeIn(ps);report=[...log,...bad];view='load';render();if(n)toast(`파일 ${n}개를 더했습니다. 지금까지 넣은 파일은 ${S.files.length}개입니다.`)}return}
+  raw||=[];
+  for(const p of ps)if(p.students.size||p.commons.length)await addFile(raw,p,x=>JSON.stringify([...x.seen].sort()));else bad.push(`⚠ ‘${p.name}’: 읽을 수 있는 활동이 없습니다.`,...p.log);
+  report=[...raw.flatMap(p=>p.log.map(l=>l[0]==='⚠'?`⚠ ${p.name} ${l.slice(2)}`:`${p.name} ${l}`)),...bad];
+  const c=classes();if(c.length===1)return chooseClass(c[0].key);
+  if(!raw.length)raw=null;else if(!c.length)report.push('공통 활동만 읽었습니다. 반별 학생이 들어 있는 엑셀도 넣어 주세요.');
+  render();
+}
+
+/* ---------- 작업 저장·열기 ---------- */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const keyOf=async(p,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+async function packWork(){
+  const j=JSON.stringify(S);if(!pass)return JSON.stringify({app:'changche',plain:S});
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  return JSON.stringify({app:'changche',salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyOf(pass,salt),enc.encode(j))))});
+}
+async function save(){
+  if(pass===null){
+    const r=await ask({title:'작업 파일 저장',body:`<p>암호를 정하면 파일 내용이 암호화됩니다. <b>암호를 잊으면 되살릴 수 없습니다.</b> 비워 두면 암호 없이 저장됩니다.</p><input type="password" name="p" placeholder="암호" aria-label="암호" autocomplete="new-password"><input type="password" name="q" placeholder="암호 한 번 더" aria-label="암호 확인" autocomplete="new-password">`,ok:'저장'});
+    if(!r)return;if(r.p!==r.q)return toast('두 암호가 다릅니다. 다시 저장해 주세요.');pass=r.p;
+  }
+  const name=fname(`${S.label}_창체작업`)+'.json';
+  if(!handle&&window.showSaveFilePicker)try{handle=await showSaveFilePicker({suggestedName:name,types:[{description:'창체 작업 파일',accept:{'application/json':['.json']}}]})}catch(e){if(e.name==='AbortError')return;handle=null}
+  const snap=S,d=await packWork();
+  if(handle)try{const w=await handle.createWritable();await w.write(d);await w.close()}catch(e){handle=null;download(d,name)}
+  else download(d,name);
+  if(snap===S)dirty=false;head();
+}
+/* 작업 파일은 다른 사람이 고쳤을 수 있으므로, 화면에 그대로 쓰이는 값의 형식을 먼저 확인 */
+function checkWork(d){
+  const ok=c=>{if(!c)throw Error('작업 파일의 내용이 올바르지 않아 열지 않았습니다.')};
+  const list=l=>{ok(Array.isArray(l));for(const i of l)ok(i&&typeof i.id==='string'&&/^[CP][0-9a-z]+$/.test(i.id)&&AREAS.includes(i.area)&&Array.isArray(i.sents)&&i.sents.every(s=>typeof s==='string'))};
+  ok(Array.isArray(d.files));
+  for(const f of[d,...d.files]){ok(f&&Array.isArray(f.students));list(f.commons);Object.values(f.personal||{}).forEach(list)}
+  for(const a of AREAS)ok(Number.isFinite(d.limit?.[a]));
+  for(const m of Object.values(d.picks))for(const p of Object.values(m))ok((p.rank==null||Number.isFinite(p.rank))&&[p.off,p.wish,p.cut].every(x=>x==null||Array.isArray(x)));
+  return d;
+}
+async function openWork(f){
+  let o;try{o=JSON.parse(await f.text())}catch(e){throw Error('작업 파일을 읽을 수 없습니다.')}
+  if(o.app!=='changche')throw Error('이 앱에서 저장한 작업 파일이 아닙니다.');
+  if(S&&dirty&&!await ask({title:'저장하지 않은 작업이 있습니다',body:`<p>지금 ${esc(S.label)} 작업을 닫고 이 파일을 열까요?</p>`,ok:'닫고 열기'}))return;
+  let d=o.plain,p='';
+  if(!d){
+    const r=await ask({title:'작업 파일 열기',body:'<p>저장할 때 정한 암호를 입력하세요.</p><input type="password" name="p" aria-label="암호">',ok:'열기'});if(!r)return;p=r.p;
+    try{d=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},await keyOf(p,ub64(o.salt)),ub64(o.data))))}catch(e){return toast('암호가 맞지 않습니다.')}
+  }
+  S=checkWork({...newState(),...d});
+  if(!S.files.length&&S.students.length)S.files=[{name:'앞서 불러온 자료',students:S.students.filter(s=>!s.added),commons:S.commons,personal:S.personal}];
+  if(S.unused){for(const id in S.unused)setAll(id,false);delete S.unused}
+  pass=p;handle=null;raw=null;report=[];cur=S.students[0]?.id;dirty=false;view='rev';render();toast(`${S.label} 작업을 열었습니다.`);
+}
+
+/* ---------- 학생 배부용 엑셀 ---------- */
+async function studentXlsx(st){
+  const full=S.mode==='full',rows=[],merges=[],dv=[],cf=[];
+  const h={b:1,bg:'E3EEE9',bd:1,al:'center',wrap:1},cell={bd:1,wrap:1},num={bd:1,al:'right',nf:'#,##0'},inp={bd:1,bg:'FFF9DB',open:1,al:'center',sz:11},txt={bd:1,bg:'FFF9DB',open:1,wrap:1};
+  const push=(c,ht)=>{rows.push({c,h:ht});return rows.length};
+  push([{v:`${st.no} ${st.name}  |  창의적 체험활동 선택지`,s:{b:1,sz:14}},,,,,,{v:`CCTH1|${st.id}`}],30);merges.push('A1:E1');
+  push([],24);push([],24);
+  const guide=['노란 칸에만 적어 주세요.','① 꼭 들어갔으면 하는 활동부터 순위에 1, 2, 3…을 적습니다. 순위를 비운 활동은 넣지 않습니다.'];
+  if(full)guide.push('② 활동 안에서 빼고 싶은 문장은 O를 X로 바꿉니다. 앞 문장을 빼면 뜻이 끊길 수 있으니 이어서 읽어 보세요.');
+  guide.push(`${full?'③':'②'} 맨 아래 소감 메모에는 직접 한 일과 느낀 점을 적습니다. 선생님이 참고하는 자료이고, 그대로 생활기록부에 옮기지는 않습니다.`);
+  guide.push(`영역별로 ${nfmt(S.limit.자율)===nfmt(S.limit.진로)?nfmt(S.limit.자율):`자율 ${nfmt(S.limit.자율)}, 진로 ${nfmt(S.limit.진로)}`}바이트까지만 들어갑니다. 최종 내용은 담임 선생님이 정합니다. 내 파일을 다른 사람과 주고받지 마세요.`);
+  if(S.due)guide.push('제출: '+S.due);
+  const g=push([{v:guide.join('\n'),s:{wrap:1}}],guide.length*17+22);merges.push(`A${g}:E${g}`);
+  const tot={};
+  for(const a of AREAS){
+    const its=items(st.id,a);
+    push([],8);const t=push([{v:`${FULL[a]}  활동 ${its.length}개`,s:{b:1,sz:12,color:'1F4D3F'}}],24);merges.push(`A${t}:E${t}`);
+    if(!its.length){push([{v:'해당하는 활동이 없습니다.',s:{}}]);continue}
+    const hr=push([{v:'순위',s:h},{v:'활동',s:h},{v:full?'넣기':'',s:h},{v:full?'내용':'',s:h},{v:'바이트',s:h}],20);
+    if(!full)merges.push(`B${hr}:D${hr}`);
+    const r0=rows.length+1;
+    for(const it of its){
+      const top=rows.length+1,ht=s=>Math.max(1,Math.ceil(bytes(s)/3*2/ (76)*1.12))*16+8;
+      if(full){
+        it.sents.forEach((s,k)=>{const r=rows.length+1;push([{v:'',s:inp},{v:k?'':title(it),s:{...cell,b:1}},{v:'O',s:inp},{v:s,s:cell},{v:bytes(s),s:num},{f:`IF(AND($A$${top}<>"",C${r}="O"),E${r}+1,0)`,v:0},{v:`I|${it.id}|${k}`}],Math.max(ht(s),k?0:Math.ceil(title(it).length/11)*16/it.sents.length+8))});
+        const end=rows.length;if(end>top)merges.push(`A${top}:A${end}`,`B${top}:B${end}`);
+        cf.push({ref:`C${top}:E${end}`,f:`$C${top}<>"O"`,d:1});
+      }else{const b=bytes(it.sents.join(' '));push([{v:'',s:inp},{v:title(it),s:cell},{s:cell},{s:cell},{v:b,s:num},{f:`IF(A${top}<>"",E${top}+1,0)`,v:0},{v:`I|${it.id}|0`}],Math.max(26,Math.ceil(title(it).length/46)*17+8));merges.push(`B${top}:D${top}`)}
+    }
+    const r1=rows.length,A=`$A$${r0}:$A$${r1}`;tot[a]=[r0,r1,A];
+    dv.push({ref:`A${r0}:A${r1}`,max:its.length,err:`1부터 ${its.length}까지의 숫자만 적을 수 있습니다.`});
+    if(full)dv.push({ref:`C${r0}:C${r1}`,list:'O,X',err:'O 또는 X만 고를 수 있습니다.'});
+    cf.unshift({ref:`A${r0}:A${r1}`,f:`AND(A${r0}<>"",COUNTIF(${A},A${r0})>1)`});
+  }
+  AREAS.forEach((a,i)=>{
+    const r=i+2,t=tot[a],L=S.limit[a];
+    rows[r-1].c=[{v:FULL[a],s:{b:1,bd:1,bg:'E3EEE9',al:'center'}},{...(t?{f:`MAX(0,SUM(F${t[0]}:F${t[1]})-1)`}:{}),v:0,s:{b:1,bd:1,al:'right',sz:12,nf:`#,##0" / ${nfmt(L)}"`}},{...(t?{f:`IF(COUNT(${t[2]})=0,"아직 순위를 적지 않았습니다.",IF(SUMPRODUCT((${t[2]}<>"")*(COUNTIF(${t[2]},${t[2]})>1))>0,"같은 순위가 두 번 있습니다. 순위를 다르게 적어 주세요.",IF(B${r}>${L},(B${r}-${L})&"바이트 넘었습니다. 순위가 낮은 활동부터 빠질 수 있습니다.",(${L}-B${r})&"바이트 남았습니다.")))`}:{}),v:t?'아직 순위를 적지 않았습니다.':'해당하는 활동이 없습니다.',s:{bd:1}},{s:{bd:1}},{s:{bd:1}}];
+    merges.push(`C${r}:E${r}`);if(t)cf.push({ref:`B${r}`,f:`$B$${r}>${L}`});
+  });
+  push([],8);const m=push([{v:'소감 메모 (쓰고 싶은 사람만)',s:{b:1,sz:12,color:'1F4D3F'}}],24);merges.push(`A${m}:E${m}`);
+  const mh=push([{v:'영역',s:h},{v:'어떤 활동인가요?',s:h},{s:h},{v:'직접 한 일, 배우고 느낀 점',s:h},{v:'바이트',s:h}],20);merges.push(`B${mh}:C${mh}`);
+  for(const a of AREAS)for(let k=1;k<=2;k++){const r=push([{v:FULL[a],s:{...cell,al:'center'}},{v:'',s:txt},{v:'',s:txt},{v:'',s:txt},{f:`IF(D${rows.length+1}="",0,2*LENB(D${rows.length+1})-LEN(D${rows.length+1}))`,v:0,s:num},,{v:`M|${a}|${k}`}],64);merges.push(`B${r}:C${r}`)}
+  return writeXlsx([{name:'선택지',cols:[10,24,7,78,9,4,4],hidden:[5,6],rows,merges,dv,cf,protect:1,freeze:3}]);
+}
+function parseResp(sheets){
+  for(const sh of sheets){
+    const L=[],meta={};
+    for(const r of sh.rows){if(!r)continue;const k=r.find(c=>/^(CCTH1|[IM])\|/.test(c||''));if(!k)continue;const p=k.split('|');if(p[0]==='CCTH1')meta.sid=p.slice(1).join('|');else L.push([p,r])}
+    if(!meta.sid)continue;
+    const o={sid:meta.sid,rank:{},off:{},memo:[],ids:new Set()};
+    for(const[p,r]of L)if(p[0]==='I'){
+      o.ids.add(p[1]);const n=parseInt(String(r[0]??'').replace(/[^\d]/g,''),10);if(n)o.rank[p[1]]=n;
+      if(/^\s*[xX×]\s*$/.test(r[2]||''))(o.off[p[1]]||=[]).push(+p[2]);
+    }else if(clean(r[3]))o.memo.push({area:p[1],act:clean(r[1]),text:clean(r[3])});
+    return o;
+  }
+  return null;
+}
+function applyResp(o){
+  const st=S.students.find(s=>s.id===o.sid);if(!st)return{bad:'우리 반 명단에 없는 학번의 파일입니다.'};
+  const w=[];
+  for(const a of AREAS){
+    const its=items(st.id,a),has=its.some(i=>o.rank[i.id]);
+    if(!has){if(its.length)w.push(`${a} 순위 없음`);continue}
+    const rs=its.map(i=>o.rank[i.id]).filter(Boolean);if(new Set(rs).size<rs.length)w.push(`${a} 같은 순위 있음`);
+    for(const i of its){const p=pick(st.id,i.id);p.rank=o.rank[i.id]??null;p.on=p.rank!=null;p.wish=(o.off[i.id]||[]).filter(k=>k<i.sents.length)}
+    if(S.finals[st.id]?.[a]!=null)w.push(`${a}은 직접 고친 글을 그대로 둠`);
+    if(S.done[st.id])S.done[st.id][a]=false;
+    fit(st.id,a);
+  }
+  const now=new Set(items(st.id).map(i=>i.id));if([...o.ids].some(i=>!now.has(i))||[...now].some(i=>!o.ids.has(i)))w.push('배부한 뒤 활동 목록이 바뀜');
+  S.resp[st.id]={memo:o.memo,warn:w};return{st,w};
+}
+let respLog=[];
+async function loadResp(fs){
+  respLog=[];let ok=0;
+  const one=async(z,n)=>{const o=parseResp(await readXlsx(z));if(!o)return respLog.push(`⚠ ${n}: 이 앱에서 나눠 준 선택지가 아닙니다.`);const r=applyResp(o);if(r.bad)respLog.push(`⚠ ${n}: ${r.bad}`);else{ok++;if(r.w.length)respLog.push(`${r.st.no} ${r.st.name}: ${r.w.join(', ')}`)}};
+  for(const f of fs)try{
+    const z=zipOpen(await f.arrayBuffer());
+    if(z.has('xl/workbook.xml'))await one(z,f.name);
+    else for(const[n,g]of z)if(/\.xlsx$/i.test(n)&&!/(^|\/)(~\$|\._)/.test(n))try{await one(zipOpen(await g()),n)}catch(e){respLog.push(`⚠ ${n}: ${e.message}`)}
+  }catch(e){respLog.push(`⚠ ${f.name}: ${e.message}`)}
+  respLog.unshift(`${ok}명의 선택지를 반영했습니다.`);touch();render();
+}
+function printForms(list){
+  const full=S.mode==='full';
+  $('#print').innerHTML=list.map(st=>`<section class="pg"><h1>${esc(st.no)} ${esc(st.name)} 창의적 체험활동 선택지</h1><p>꼭 들어갔으면 하는 활동부터 순위 칸에 1, 2, 3…을 적으세요. 순위를 비운 활동은 넣지 않습니다.${full?' 빼고 싶은 문장에는 줄을 그으세요.':''} 영역별 제한은 자율 ${nfmt(S.limit.자율)}, 진로 ${nfmt(S.limit.진로)}바이트입니다.${S.due?` 제출: ${esc(S.due)}`:''}</p>${AREAS.map(a=>{const l=items(st.id,a);return`<h2>${FULL[a]}</h2>${l.length?`<table><tr><th style="width:12mm">순위</th><th>활동</th><th style="width:16mm">바이트</th></tr>${l.map(i=>`<tr><td></td><td><b>${esc(title(i))}</b>${full?'<br>'+esc(i.sents.join(' ')):''}</td><td class="num">${nfmt(bytes(i.sents.join(' ')))}</td></tr>`).join('')}</table>`:'<p>해당하는 활동이 없습니다.</p>'}`}).join('')}<h2>소감 메모 (쓰고 싶은 사람만)</h2><p>직접 한 일과 느낀 점을 적으세요. 선생님이 참고하는 자료입니다.</p><table>${AREAS.map(a=>`<tr><th style="width:22mm">${FULL[a]}</th><td class="ln"></td></tr>`).join('')}</table></section>`).join('');
+  window.print();
+}
+async function exportNeis(){
+  const h={b:1,bg:'E3EEE9',bd:1,al:'center'},c={bd:1,wrap:1},m={bd:1,al:'center'};
+  const d=await writeXlsx(AREAS.map(a=>({name:FULL[a],cols:[9,11,100,10,9],freeze:1,landscape:1,cf:[{ref:`D2:D${S.students.length+1}`,f:`D2>${S.limit[a]}`}],
+    rows:[{h:22,c:['학번','이름','특기사항','바이트','영역'].map(v=>({v,s:h}))},...S.students.map((s,i)=>{const t=finalText(s.id,a),r=i+2;return{h:Math.min(400,Math.max(1,Math.ceil(bytes(t)/3*2/98*1.1))*16+8),c:[{v:/^0/.test(s.no)?s.no:+s.no,s:m},{v:s.name,s:m},{v:t,s:c},{f:`2*LENB(C${r})-LEN(C${r})`,v:bytes(t),s:{...m,nf:'#,##0'}},{v:a,s:m}]}})]})));
+  download(d,fname(`${S.label}_창체특기사항_최종`)+'.xlsx',XT);
+}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}}
+
+/* ---------- 화면 ---------- */
+const VIEWS=[['load','1 불러오기'],['att','2 출결 체크'],['dist','3 배부·회수'],['rev','4 검토'],['out','5 나이스 입력']];
+function head(){
+  $('#cls').textContent=S?`${S.label} ${S.students.length}명`:'';
+  $('#st').textContent=!S?'':dirty?'저장하지 않은 변경이 있습니다':handle?'자동 저장 중':'저장됨';$('#st').classList.toggle('dirty',dirty);
+  $('#save').disabled=!S;
+  $('nav').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" aria-current="${k===view}" ${!S&&k!=='load'?'disabled':''}>${l}</button>`).join('');
+}
+const over=(n,a)=>n>S.limit[a]?'over':'';
+const unchecked=()=>S.commons.filter(c=>joined(c.id)&&!S.checked[c.id]);
+const drop=(id,t,acc,multi)=>`<div class="drop" data-drop="${id}"><p style="margin:0 auto 10px">${t}</p><button class="btn pri" data-pick="${id}">파일 고르기</button><input type="file" id="f-${id}" accept="${acc}" ${multi?'multiple':''} hidden></div>`;
+const V={
+load(){
+  return`<h2>원본 엑셀 불러오기</h2><p class="sub">부서에서 취합한 엑셀을 그대로 넣으세요. 여러 개를 한꺼번에 넣거나 나중에 더 넣어도 모두 합쳐집니다.</p>
+  ${drop('master',S?'더할 엑셀 파일(.xlsx)을 여기에 끌어다 놓으세요. 지금까지 한 작업은 그대로 남습니다':'엑셀 파일(.xlsx)이나 저장해 둔 작업 파일(.json)을 여기에 끌어다 놓으세요','.xlsx,.xlsm,.json',1)}
+  ${S?`<div class="box"><div class="row" style="margin-bottom:10px"><h3 style="margin:0">넣은 파일 ${S.files.length}개</h3><span style="flex:1"></span><button class="btn sm" data-act="restart">다른 반으로 새로 시작</button></div>
+   <table style="width:100%"><tr><th>파일</th><th class="num">학생</th><th class="num">개인 활동</th><th class="num">공통 활동</th><th></th></tr>${S.files.map((f,i)=>`<tr><td>${esc(f.name)}</td><td class="num">${f.students.length}명</td><td class="num">${Object.values(f.personal).flat().length}건</td><td class="num">${f.commons.length}건</td><td><button class="btn sm" data-rmf="${i}">빼기</button></td></tr>`).join('')}
+   <tr><th>합친 결과</th><th class="num">${S.students.length}명</th><th class="num">${Object.values(S.personal).flat().length}건</th><th class="num">${S.commons.length}건</th><th></th></tr></table></div>`:''}
+  ${raw&&classes().length?`<div class="box"><h3>우리 반을 고르세요</h3><p class="sub small">고른 반만 남기고 나머지 반 학생 정보는 화면에서 바로 지웁니다.</p><div class="row">${classes().map(c=>`<button class="btn" data-cls="${esc(c.key)}">${esc(c.label)} (${c.n}명)</button>`).join('')}</div></div>`:''}
+  ${report.length?`<div class="note ${report.some(r=>r[0]==='⚠')?'warn':''}"><b>읽은 결과</b><ul>${report.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}
+  ${S?`<div class="cols"><div class="box"><h3>바이트 제한과 글 순서</h3><div class="row">${AREAS.map(a=>`<label class="f">${FULL[a]} <input type="number" min="100" step="100" data-lim="${a}" value="${S.limit[a]}" style="width:92px"></label>`).join('')}</div>
+   <p class="row" style="margin:12px 0 0">완성된 글은 <select data-order><option value="rank" ${S.order==='rank'?'selected':''}>학생 순위순</option><option value="src" ${S.order==='src'?'selected':''}>엑셀에 적힌 순서</option></select> 으로 이어 붙입니다.</p></div>
+   <div class="box"><h3>명단에 빠진 학생 추가</h3><p class="sub small">개인 활동이 없어 반 시트에 없는 학생이 있으면 한 줄에 한 명씩 적으세요.</p><textarea id="roster" rows="3" style="width:100%" placeholder="2203 홍길동"></textarea><button class="btn sm" data-act="roster" style="margin-top:6px">추가</button></div></div>
+   <button class="btn pri" data-v="att">다음: 출결 체크</button>`:
+  `<div class="box"><h3>개인정보는 이 컴퓨터 안에만 있습니다</h3><p>이 앱에는 서버가 없고, 브라우저가 외부 연결을 막도록 설정해 두었습니다. 인터넷을 끊어도 똑같이 작동합니다.</p><p style="margin:0">창을 닫으면 화면의 내용은 사라집니다. 이어서 하려면 위쪽 ‘작업 저장’으로 파일을 남기세요. 그 파일과 내려받은 엑셀에는 학생 정보가 들어 있으니 관리에 주의하세요.</p></div>`}`},
+att(){
+  if(!S.commons.length)return'<h2>출결 체크</h2><p>공통 활동이 없습니다. ‘전체’ 시트가 들어 있는 엑셀인지 확인해 주세요.</p>';
+  const u=unchecked().length;
+  return`<h2>공통 활동 출결 체크</h2><p class="sub">그날 결석하거나 참여하지 않은 학생의 체크를 푸세요. 몇 명만 참여한 활동은 ‘전체 선택’을 눌러 모두 푼 뒤 참여한 학생만 체크하세요. 출결을 다 본 활동은 ‘출결 확인함’을 누릅니다.</p>
+  <div class="note ${u?'warn':''}">${u?`아직 출결을 확인하지 않은 활동이 ${u}개 있습니다.`:'모든 공통 활동의 출결을 확인했습니다.'}</div>
+  <div class="scroll"><table class="att"><thead><tr><th>학생</th>${S.commons.map(c=>`<th><span class="tag ${c.area==='자율'?'j':'c'}">${c.area}</span> <span class="small sub">${nfmt(bytes(c.sents.join(' ')))}바이트</span><span class="ti" title="${esc(c.sents.join(' '))}">${esc(title(c))}</span>${c.note?`<span class="sub">${esc(c.note)}</span>`:''}
+   <label class="f" style="margin-top:4px"><input type="checkbox" data-all="${c.id}"><span></span></label><label class="f"><input type="checkbox" data-chk="${c.id}" ${S.checked[c.id]?'checked':''}>출결 확인함</label></th>`).join('')}</tr></thead>
+   <tbody>${S.students.map(s=>`<tr><th>${esc(s.no)} ${esc(s.name)}</th>${S.commons.map(c=>{const ab=S.absent[c.id]?.[s.id];return`<td class="${ab?'abs':''}"><label><input type="checkbox" data-att="${c.id}" data-s="${esc(s.id)}" ${ab?'':'checked'} aria-label="${esc(s.name)} ${esc(title(c))} 참여"></label></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <p style="margin-top:16px"><button class="btn pri" data-v="dist">다음: 배부·회수</button></p>`},
+dist(){
+  const n=S.students.filter(s=>S.resp[s.id]).length,u=unchecked().length;
+  return`<h2>학생에게 배부하고 돌려받기</h2><p class="sub">학생마다 자기 활동만 들어 있는 엑셀이 따로 만들어집니다.</p>
+  ${u?`<div class="note warn">출결을 확인하지 않은 공통 활동이 ${u}개 있습니다. 결석한 활동이 학생에게 그대로 나갈 수 있습니다.</div>`:''}
+  <div class="cols"><div class="box"><h3>① 학생에게 보여 줄 범위</h3>
+   <label class="opt"><input type="radio" name="mode" value="title" ${S.mode==='title'?'checked':''}><span><b>활동 이름만</b><br><span class="small">활동 이름과 바이트를 보고 순위를 매깁니다. 특기사항 문구는 보이지 않습니다.</span></span></label>
+   <label class="opt"><input type="radio" name="mode" value="full" ${S.mode==='full'?'checked':''}><span><b>특기사항 문구까지</b><br><span class="small">문구를 읽고 문장마다 넣을지 뺄지 고릅니다.</span></span></label>
+   <div class="note warn small" style="margin:0">2026 기재요령(고) 30쪽은 창체 특기사항을 학년도가 끝나기 전에는 학생 본인에게도 비공개하는 것을 원칙으로 합니다. ‘문구까지’를 고르기 전에 학교의 방침을 확인하세요.</div></div>
+  <div class="box"><h3>② 나눠 주기</h3><label>제출 기한·방법 (선택)<br><input type="text" data-due value="${esc(S.due)}" placeholder="예: 12월 24일까지 담임에게 제출" style="width:100%;margin:4px 0 12px"></label>
+   <div class="row"><button class="btn pri" data-act="zip" ${S.mode?'':'disabled'}>학생별 엑셀 한꺼번에 받기</button><button class="btn" data-act="print" ${S.mode?'':'disabled'}>종이로 인쇄</button></div>
+   ${S.mode?'':'<p class="small sub" style="margin:8px 0 0">먼저 보여 줄 범위를 고르세요.</p>'}
+   <h3 style="margin-top:18px">활동 이름 다듬기</h3><p class="small sub" style="margin:0">학생에게 보이는 활동 이름은 ‘4 검토’에서 활동 이름 옆 ‘이름 수정’으로 고칠 수 있습니다.</p></div></div>
+  <div class="box"><h3>③ 돌려받은 파일 넣기</h3>${drop('resp','학생이 제출한 엑셀 여러 개나 zip을 그대로 끌어다 놓으세요','.xlsx,.zip',1)}
+   ${respLog.length?`<div class="note ${respLog.some(r=>r[0]==='⚠')?'warn':''}"><ul>${respLog.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}
+   <p>${S.students.length}명 가운데 <b>${n}명</b>이 제출했습니다. 종이로 받은 학생은 ‘4 검토’에서 순위를 직접 적으세요.</p>
+   <div class="row">${S.students.map(s=>`<button class="btn sm" data-one="${esc(s.id)}" ${S.mode?'':'disabled'} title="이 학생 파일만 다시 받기">${esc(s.no)} ${esc(s.name)} <span class="tag ${S.resp[s.id]?'j':'amb'}">${S.resp[s.id]?'제출':'미제출'}</span></button>`).join('')}</div></div>
+  <button class="btn pri" data-v="rev">다음: 검토</button>`},
+rev(){
+  if(!S.students.some(s=>s.id===cur))cur=S.students[0]?.id;const st=S.students.find(s=>s.id===cur);if(!st)return'<p>학생이 없습니다.</p>';
+  return`<div class="rev"><div class="list" id="slist">${slist()}</div><div class="mid"><div class="row"><h2>${esc(st.no)} ${esc(st.name)}</h2><span class="tag ${S.resp[cur]?'j':'amb'}">${S.resp[cur]?'선택지 제출':'미제출'}</span>${(S.resp[cur]?.warn||[]).map(w=>`<span class="tag amb">${esc(w)}</span>`).join('')}<span style="flex:1"></span><button class="btn sm" data-act="prev">이전 학생</button><button class="btn sm" data-act="next">다음 학생</button></div>
+   <div class="atabs" id="atabs">${atabs()}</div>
+   <div class="row" style="margin-bottom:10px"><button class="btn" data-act="fit">순위대로 ${nfmt(S.limit[area])}바이트까지 채우기</button><button class="btn" data-act="fitall">우리 반 전체에 적용</button></div>
+   ${ranked(cur,area).map(itemHtml).join('')||'<p>이 영역에 해당하는 활동이 없습니다.</p>'}</div><div class="fin" id="fin">${fin()}</div></div>`},
+out(){
+  const bad=S.students.flatMap(s=>AREAS.filter(a=>bytes(finalText(s.id,a))>S.limit[a]).map(a=>`${s.no} ${s.name}(${a})`)),em=S.students.flatMap(s=>AREAS.filter(a=>!finalText(s.id,a)).map(a=>`${s.no} ${s.name}(${a})`)),nd=S.students.reduce((n,s)=>n+AREAS.filter(a=>!S.done[s.id]?.[a]).length,0),u=unchecked().length;
+  const w=[u&&`출결을 확인하지 않은 공통 활동 ${u}개`,bad.length&&`바이트 초과: ${bad.join(', ')}`,em.length&&`내용 없음: ${em.join(', ')}`,nd&&`아직 ‘검토 끝’으로 표시하지 않은 글 ${nd}개`].filter(Boolean);
+  return`<h2>나이스에 옮기기</h2><p class="sub">한 명씩 복사해 붙여 넣거나, 엑셀로 받아 한꺼번에 옮기세요.</p>
+  <div class="note ${bad.length||u?'warn':''}">${w.length?`<b>확인할 것</b><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'모든 확인이 끝났습니다.'}</div>
+  <p><button class="btn pri" data-act="export">최종 엑셀 받기</button></p>
+  <table style="width:100%;table-layout:fixed"><colgroup><col style="width:120px"><col><col></colgroup><tr><th>학생</th><th>자율활동</th><th>진로활동</th></tr>${S.students.map(s=>`<tr><th>${esc(s.no)}<br>${esc(s.name)}</th>${AREAS.map(a=>{const t=finalText(s.id,a),b=bytes(t);return`<td><div class="row" style="margin-bottom:4px"><b class="num ${over(b,a)}">${nfmt(b)}바이트</b>${S.done[s.id]?.[a]?'<span class="tag j">검토 끝</span>':''}<span style="flex:1"></span><button class="btn sm" data-copy="${esc(s.id)}" data-a="${a}" ${t?'':'disabled'}>복사</button></div><div class="small">${esc(t)||'<span class="sub">내용 없음</span>'}</div></td>`}).join('')}</tr>`).join('')}</table>`}
+};
+const slist=()=>S.students.map(s=>`<button data-stu="${esc(s.id)}" aria-current="${s.id===cur}">${esc(s.no)} ${esc(s.name)} ${S.resp[s.id]?'':'<span class="tag amb">미제출</span>'}${AREAS.every(a=>S.done[s.id]?.[a])?'<span class="tag j">끝</span>':''}<span class="b">${AREAS.map(a=>{const b=bytes(finalText(s.id,a));return`<span class="${over(b,a)}">${a} ${nfmt(b)}</span>`}).join('')}</span></button>`).join('');
+const atabs=()=>AREAS.map(a=>{const b=bytes(finalText(cur,a));return`<button class="btn" data-area="${a}" aria-pressed="${a===area}">${FULL[a]} <span class="${over(b,a)}">${nfmt(b)}</span></button>`}).join('');
+function itemHtml({it,p}){
+  const nLive=it.sents.length-p.off.length,on=p.on&&nLive>0;
+  return`<div class="item ${on?'':'off'}"><div class="hd"><input type="checkbox" data-on="${it.id}" ${p.on?'checked':''} aria-label="${esc(title(it))} 넣기" id="on-${it.id}"><label class="t" for="on-${it.id}">${esc(title(it))}</label>
+   <span class="tag">${it.id[0]==='C'?'공통':'개인'}</span>${p.on&&p.cut.length?`<span class="tag red">${nLive?`제한 때문에 ${p.cut.length}문장 빠짐`:'제한을 넘어 빠짐'}</span>`:''}<button class="btn sm" data-ren="${it.id}">이름 수정</button><label class="f small">순위 <input type="number" class="r" min="1" data-rank="${it.id}" value="${p.rank??''}"></label></div>
+   ${it.sents.map((s,k)=>`<label class="s ${!p.on||p.off.includes(k)?'no':''}"><input type="checkbox" data-sen="${it.id}" data-k="${k}" ${p.off.includes(k)?'':'checked'} ${p.on?'':'disabled'}><span>${esc(s)}</span><span class="n">${bytes(s)}</span></label>`).join('')}</div>`}
+function meter(){
+  const L=S.limit[area],t=finalText(cur,area),b=bytes(t),man=S.finals[cur]?.[area]!=null,m=Math.max(L,b,1),sg=man?[{w:b,n:'직접 고친 글'}]:segs(cur,area).map(s=>({w:bytes(s.t)+1,n:title(s.x.it)}));
+  return`<div class="row"><span class="big ${over(b,area)}">${nfmt(b)}</span><span class="sub">/ ${nfmt(L)}바이트</span><span class="${over(b,area)||'sub'}">${b>L?`${nfmt(b-L)} 넘음`:`${nfmt(L-b)} 남음`}</span></div><div class="meter" aria-hidden="true">${sg.map(s=>`<i style="width:${s.w/m*100}%" title="${esc(s.n)}"></i>`).join('')}${b>L?`<span class="lim" style="width:${(b-L)/m*100}%"></span>`:''}</div>`}
+function fin(){
+  const man=S.finals[cur]?.[area]!=null,mm=(S.resp[cur]?.memo||[]).filter(m=>m.area===area);
+  return`<div class="box"><h3>${FULL[area]} 완성 글</h3><div id="meter">${meter()}</div>
+  ${man?'<div class="note warn small">직접 고친 글입니다. 왼쪽 체크를 바꿔도 이 글은 바뀌지 않습니다. <button class="btn sm" data-act="reset">체크한 내용으로 되돌리기</button></div>':''}
+  <textarea id="ft" aria-label="${FULL[area]} 완성 글">${esc(finalText(cur,area))}</textarea>
+  <div class="row" style="margin-top:8px"><label class="f"><input type="checkbox" data-act="done" ${S.done[cur]?.[area]?'checked':''}>검토 끝</label><span style="flex:1"></span><button class="btn sm" data-copy="${esc(cur)}" data-a="${area}">복사</button></div>
+  ${mm.length?`<h3 style="margin-top:18px">학생 소감 메모</h3><p class="small sub" style="margin:0">참고 자료입니다. 옮긴 뒤 선생님이 관찰한 내용으로 고쳐 쓰세요.</p>${mm.map((m,i)=>`<div class="memo">${m.act?`<b>${esc(m.act)}</b><br>`:''}${esc(m.text)} <span class="small sub">${bytes(m.text)}바이트</span><br><button class="btn sm" data-memo="${i}" style="margin-top:4px">글 끝에 옮겨 고치기</button></div>`).join('')}`:''}</div>`}
+function render(){head();$('main').innerHTML=V[view]();if(view==='att')S.commons.forEach(c=>allBox(c.id))}
+function soft(){const y=scrollY,l=$('#slist')?.scrollTop,sc=$('.scroll'),sx=sc?.scrollLeft,sy=sc?.scrollTop,f=document.activeElement?.dataset,ff=f&&Object.entries(f);render();scrollTo(0,y);if($('#slist'))$('#slist').scrollTop=l||0;if($('.scroll')){$('.scroll').scrollLeft=sx;$('.scroll').scrollTop=sy}
+  if(ff?.length)$(ff.map(([k,v])=>`[data-${k}="${CSS.escape(v)}"]`).join(''))?.focus({preventScroll:true})}
+function go(v){view=v;render();scrollTo(0,0)}
+const toggle=(o,k,v)=>{if(v)o[k]=true;else delete o[k]};
+const busy=async(b,f)=>{b.disabled=true;try{await f()}catch(e){toast('처리하지 못했습니다: '+e.message)}finally{b.disabled=false}};
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.v)return go(d.v);
+  if(d.pick)return $('#f-'+d.pick).click();
+  if(d.cls!=null)return chooseClass(d.cls);
+  if(d.stu){cur=d.stu;soft();$('.mid')?.scrollIntoView({block:'nearest'});return scrollTo(0,0)}
+  if(d.area){area=d.area;return soft()}
+  if(d.copy){await copy(finalText(d.copy,d.a));return toast('복사했습니다.')}
+  if(d.rmf){const f=S.files[+d.rmf];if(await ask({title:'이 파일을 뺄까요?',body:`<p>‘${esc(f.name)}’에만 있는 활동이 목록에서 사라집니다. 같은 파일을 다시 넣으면 출결 체크와 순위도 되살아납니다.</p>`,ok:'빼기'})){S.files.splice(+d.rmf,1);report=[`‘${f.name}’을 뺐습니다.`,...rebuild()];touch();render()}return}
+  if(d.one)return busy(b,async()=>{const s=S.students.find(x=>x.id===d.one);download(await studentXlsx(s),fname(`${s.no}_${s.name}_창체선택`)+'.xlsx',XT)});
+  if(d.memo){const m=S.resp[cur].memo.filter(x=>x.area===area)[+d.memo];(S.finals[cur]||={})[area]=clean(finalText(cur,area)+' '+m.text);touch();return soft()}
+  if(d.ren){const it=items(cur).find(i=>i.id===d.ren);const r=await ask({title:'활동 이름 수정',body:`<p class="small sub">학생 선택지에 보이는 이름입니다. 생활기록부 문구는 바뀌지 않습니다.</p><input type="text" name="t" style="width:100%" value="${esc(title(it))}">`,ok:'바꾸기'});if(r&&clean(r.t)){S.titles[it.id]=clean(r.t);touch();soft()}return}
+  const act={
+    prev:()=>step(-1),next:()=>step(1),
+    fit(){fit(cur,area);touch();soft()},
+    async fitall(){if(await ask({title:`${FULL[area]}을 전체 학생에게 맞출까요?`,body:'<p>문장 체크를 학생이 고른 상태로 되돌린 뒤 순위대로 다시 채웁니다. 선생님이 하나씩 바꾼 문장 체크는 사라지고, 직접 고친 글은 그대로 둡니다.</p>',ok:'맞추기'})){S.students.forEach(s=>fit(s.id,area));touch();soft()}},
+    reset(){delete S.finals[cur][area];touch();soft()},
+    async restart(){if(await ask({title:'다른 반으로 새로 시작할까요?',body:`<p>${esc(S.label)} 작업이 화면에서 사라집니다. ${dirty?'<b>아직 저장하지 않은 변경이 있습니다.</b>':''}</p>`,ok:'새로 시작'})){S=raw=pass=handle=null;dirty=false;report=[];respLog=[];view='load';render()}},
+    roster(){let n=0;for(const l of $('#roster').value.split('\n')){const m=clean(l).match(/^(\d+)\s+(.+)$/);if(!m)continue;const id=m[1].length>=4?m[1]:S.key+'|'+m[1];if(S.students.some(s=>s.id===id))continue;S.students.push({id,no:m[1],name:m[2],added:true});S.personal[id]=[];newcomers([id]);n++}S.students.sort((a,b)=>a.no-b.no);if(n)touch();render();toast(n?`${n}명을 추가했습니다.`:'추가할 학생을 찾지 못했습니다. ‘학번 이름’ 순서로 적어 주세요.')},
+    zip:()=>busy(b,async()=>{const f=[];for(const s of S.students)f.push([fname(`${s.no}_${s.name}_창체선택`)+'.xlsx',await studentXlsx(s)]);download(await zipWrite(f),fname(`${S.label}_학생배부용`)+'.zip')}),
+    print:()=>printForms(S.students),
+    export:()=>busy(b,exportNeis),save:()=>busy(b,save)}[d.act];
+  if(act)act();
+});
+function step(n){const i=S.students.findIndex(s=>s.id===cur)+n;if(S.students[i]){cur=S.students[i].id;soft();scrollTo(0,0)}}
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(t.type==='file'){const f=[...t.files];t.value='';if(f.length)(t.id==='f-master'?loadFiles:loadResp)(f);return}
+  if(!S)return;
+  const od=(sid,a)=>{if(S.done[sid])S.done[sid][a]=false};
+  if(d.att){toggle(S.absent[d.att]||={},d.s,!t.checked);t.closest('td').classList.toggle('abs',!t.checked);od(d.s,S.commons.find(c=>c.id===d.att).area);allBox(d.att);return touch()}
+  if(d.all)setAll(d.all,joined(d.all)===0);
+  else if(d.chk)toggle(S.checked,d.chk,t.checked);
+  else if(d.lim)S.limit[d.lim]=Math.max(100,+t.value||1500);
+  else if('order'in d)S.order=t.value;
+  else if('due'in d)S.due=clean(t.value);
+  else if(t.name==='mode')S.mode=t.value;
+  else if(d.on){pick(cur,d.on).on=t.checked;od(cur,area)}
+  else if(d.rank){const p=pick(cur,d.rank);p.rank=parseInt(t.value,10)>0?parseInt(t.value,10):null;if(p.rank)p.on=true;od(cur,area)}
+  else if(d.sen){const p=pick(cur,d.sen),k=+d.k;p.off=p.off.filter(x=>x!==k);p.cut=p.cut.filter(x=>x!==k);if(!t.checked)p.off.push(k);od(cur,area)}
+  else if(d.act==='done')(S.done[cur]||={})[area]=t.checked;
+  else return;
+  touch();soft();
+});
+document.addEventListener('input',e=>{if(e.target.id!=='ft')return;
+  (S.finals[cur]||={})[area]=e.target.value.replace(/\s*\n\s*/g,' ');touch();$('#meter').innerHTML=meter();$('#atabs').innerHTML=atabs();$('#slist').innerHTML=slist()});
+document.addEventListener('focusout',e=>{if(e.target.id==='ft'&&S.finals[cur]?.[area]!=null&&!e.relatedTarget)soft()});
+for(const ev of['dragover','dragleave','drop'])document.addEventListener(ev,e=>{e.preventDefault();const z=e.target.closest?.('[data-drop]');$$('.drop').forEach(x=>x.classList.toggle('over',ev==='dragover'&&x===z));if(ev==='drop'&&z){const f=[...e.dataTransfer.files];if(f.length)(z.dataset.drop==='master'?loadFiles:loadResp)(f)}});
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+if(!window.DecompressionStream)$('main').innerHTML='<p>이 브라우저는 너무 오래되어 엑셀을 읽을 수 없습니다. 최신 크롬, 엣지, 웨일에서 열어 주세요.</p>';else render();
+
+</script></body></html>
